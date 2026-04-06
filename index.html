@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spendly — Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <div class="app">
+    <!-- TOP BAR -->
+    <header class="header">
+      <div class="logo">💸 Spendly</div>
+      <div class="month-nav">
+        <button id="prev-month">‹</button>
+        <span id="current-month">April 2026</span>
+        <button id="next-month">›</button>
+      </div>
+      <button class="add-btn" id="open-modal">+ Add Expense</button>
+    </header>
+
+    <!-- SUMMARY CARDS -->
+    <section class="summary">
+      <div class="summary-card income">
+        <div class="card-icon">💰</div>
+        <div class="card-info">
+          <label>Total Income</label>
+          <span id="total-income">₹0</span>
+        </div>
+      </div>
+      <div class="summary-card expense">
+        <div class="card-icon">💳</div>
+        <div class="card-info">
+          <label>Total Expenses</label>
+          <span id="total-expense">₹0</span>
+        </div>
+      </div>
+      <div class="summary-card balance">
+        <div class="card-icon">📊</div>
+        <div class="card-info">
+          <label>Balance</label>
+          <span id="total-balance">₹0</span>
+        </div>
+      </div>
+      <div class="summary-card savings">
+        <div class="card-icon">🎯</div>
+        <div class="card-info">
+          <label>Savings Rate</label>
+          <span id="savings-rate">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+
+      <!-- LEFT: TRANSACTIONS -->
+      <div class="transactions-panel">
+        <div class="panel-header">
+          <h2>Transactions</h2>
+          <div class="cat-filters" id="cat-filters">
+            <button class="cf-btn active" data-cat="all">All</button>
+            <button class="cf-btn" data-cat="food">🍔 Food</button>
+            <button class="cf-btn" data-cat="transport">🚌 Transport</button>
+            <button class="cf-btn" data-cat="entertainment">🎮 Fun</button>
+            <button class="cf-btn" data-cat="shopping">🛍️ Shop</button>
+            <button class="cf-btn" data-cat="health">💊 Health</button>
+            <button class="cf-btn" data-cat="income">💰 Income</button>
+            <button class="cf-btn" data-cat="other">📦 Other</button>
+          </div>
+        </div>
+        <div class="transactions-list" id="transactions-list">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+      <!-- RIGHT: CHARTS -->
+      <div class="charts-panel">
+        <div class="chart-box">
+          <h3>Spending by Category</h3>
+          <div class="chart-wrap"><canvas id="donut-chart"></canvas></div>
+        </div>
+        <div class="chart-box">
+          <h3>Monthly Overview</h3>
+          <div class="chart-wrap bar-wrap"><canvas id="bar-chart"></canvas></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Add Transaction</h2>
+        <button class="close-btn" id="close-modal">✕</button>
+      </div>
+      <div class="type-toggle">
+        <button class="type-btn active" data-type="expense">Expense</button>
+        <button class="type-btn" data-type="income">Income</button>
+      </div>
+      <div class="form-group">
+        <label>Description *</label>
+        <input type="text" id="t-desc" placeholder="e.g. Lunch at canteen"/>
+      </div>
+      <div class="form-group">
+        <label>Amount (₹) *</label>
+        <input type="number" id="t-amount" placeholder="0" min="0"/>
+      </div>
+      <div class="form-group" id="cat-group">
+        <label>Category</label>
+        <select id="t-cat">
+          <option value="food">🍔 Food</option>
+          <option value="transport">🚌 Transport</option>
+          <option value="entertainment">🎮 Entertainment</option>
+          <option value="shopping">🛍️ Shopping</option>
+          <option value="health">💊 Health</option>
+          <option value="other">📦 Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="t-date"/>
+      </div>
+      <button class="submit-btn" id="submit-t">Add Transaction</button>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
